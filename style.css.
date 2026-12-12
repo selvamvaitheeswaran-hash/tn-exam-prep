@@ -1,0 +1,184 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b4d;
+}
+
+.header {
+  background: #123b75;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  background: white;
+  color: #123b75;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: bold;
+}
+
+.header h1 {
+  font-size: 20px;
+}
+
+.header p {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.language-btn {
+  background: white;
+  color: #123b75;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 16px;
+}
+
+.welcome {
+  background: #dceaff;
+  padding: 24px 18px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.welcome h2 {
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  margin-bottom: 18px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #b9c9dd;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.section {
+  margin-bottom: 26px;
+}
+
+.section h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.exam-card {
+  background: white;
+  border-radius: 12px;
+  padding: 17px 12px;
+  border: 1px solid #dce3ed;
+  cursor: pointer;
+}
+
+.exam-card h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.exam-card p {
+  font-size: 12px;
+  color: #61718a;
+}
+
+.exam-card:active {
+  background: #e5efff;
+}
+
+.practice-card,
+.quiz-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #dce3ed;
+}
+
+.practice-card p {
+  margin: 12px 0;
+  color: #61718a;
+}
+
+.primary-btn {
+  background: #123b75;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#answerOptions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.answer-btn {
+  padding: 13px;
+  text-align: left;
+  background: #f3f6fb;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+#quizFeedback {
+  margin: 16px 0;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  background: #123b75;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (min-width: 600px) {
+  .exam-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
