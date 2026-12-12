@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b75">
+  <meta name="description" content="Tamil Nadu Government Exam Preparation in Tamil and English">
+  <title>TN Exam Prep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">TN</div>
+      <div>
+        <h1>TN Exam Prep</h1>
+        <p id="tagline">Your Government Exam Partner</p>
+      </div>
+    </div>
+    <button id="languageBtn" class="language-btn">தமிழ்</button>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2 id="welcomeTitle">Welcome, Aspirant! 👋</h2>
+      <p id="welcomeText">Prepare today. Succeed tomorrow.</p>
+      <input id="searchInput" type="search"
+        placeholder="Search your examination...">
+    </section>
+
+    <section class="section">
+      <h2 id="examHeading">Choose Your Examination</h2>
+      <div id="examList" class="exam-grid"></div>
+    </section>
+
+    <section class="section">
+      <h2 id="practiceHeading">Daily Practice</h2>
+      <div class="practice-card">
+        <h3 id="quizTitle">Daily Quiz</h3>
+        <p id="quizDescription">
+          Test your knowledge with practice questions.
+        </p>
+        <button id="startQuiz" class="primary-btn">
+          Start Quiz
+        </button>
+      </div>
+    </section>
+
+    <section id="quizSection" class="section hidden">
+      <h2 id="questionNumber">Question 1</h2>
+      <div class="quiz-card">
+        <h3 id="questionText"></h3>
+        <div id="answerOptions"></div>
+        <p id="quizFeedback"></p>
+        <button id="nextQuestion" class="primary-btn hidden">
+          Next Question
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>TN Exam Prep © 2026</p>
+    <p id="footerText">Learn • Practise • Achieve</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
