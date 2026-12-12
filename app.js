@@ -243,19 +243,47 @@ $("nextQuestion").addEventListener("click", () => {
 
   if (currentQuestion < questions.length) {
     showQuestion();
-  } else {
-    $("questionNumber").textContent = tamil ? "முடிவுகள்" : "Results";
-    $("questionText").textContent = tamil
-      ? `உங்கள் மதிப்பெண்: ${score} / ${questions.length}`
-      : `Your score: ${score} / ${questions.length}`;
+  } 
+else {
+  const percentage = Math.round(
+    (score / questions.length) * 100
+  );
 
-    $("answerOptions").innerHTML = "";
-    $("quizFeedback").textContent = tamil
-      ? "பயிற்சி முடிந்தது!"
-      : "Practice completed!";
+  const history = JSON.parse(
+    localStorage.getItem("quizHistory") || "[]"
+  );
 
-    $("nextQuestion").classList.add("hidden");
-  }
+  history.push({
+    date: new Date().toLocaleDateString(),
+    score: score,
+    total: questions.length,
+    percentage: percentage
+  });
+
+  localStorage.setItem(
+    "quizHistory",
+    JSON.stringify(history)
+  );
+
+  const bestScore = Math.max(
+    ...history.map(item => item.percentage)
+  );
+
+  $("#questionNumber").textContent =
+    tamil ? "முடிவுகள்" : "Quiz Results";
+
+  $("#questionText").textContent = tamil
+    ? `உங்கள் மதிப்பெண்: ${score}/${questions.length} (${percentage}%)`
+    : `Your Score: ${score}/${questions.length} (${percentage}%)`;
+
+  $("#answerOptions").innerHTML = "";
+
+  $("#quizFeedback").textContent = tamil
+    ? `சிறந்த மதிப்பெண்: ${bestScore}% | மொத்த முயற்சிகள்: ${history.length}`
+    : `Best Score: ${bestScore}% | Total Attempts: ${history.length}`;
+
+  $("#nextQuestion").classList.add("hidden");
+
 });
 
 updateLanguage();
