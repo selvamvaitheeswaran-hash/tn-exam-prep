@@ -89,15 +89,36 @@ function renderExams(filter = "") {
     `;
 
     card.addEventListener("click", () => {
-      selectedExam = exam.en;
-      $("quizTitle").textContent = name + " - " + (tamil ? "பயிற்சி" : "Practice");
-      $("quizSection").classList.remove("hidden");
-      $("quizSection").scrollIntoView({ behavior: "smooth" });
-    });
+  showSyllabus(exam);
+});
 
     $("examList").appendChild(card);
   });
 }
+
+function showSyllabus(exam) {
+  $("syllabusHeading").textContent = tamil
+    ? exam.ta + " - பாடத்திட்டம்"
+    : exam.en + " - Syllabus";
+
+  $("syllabusContent").innerHTML = tamil
+    ? "<p>இந்த தேர்வுக்கான பாடத்திட்டம் விரைவில் சேர்க்கப்படும்.</p>"
+    : "<p>Detailed syllabus will be added soon.</p>";
+
+  $("syllabusSection").classList.remove("hidden");
+
+  $("syllabusSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+$("backToExams").addEventListener("click", () => {
+  $("syllabusSection").classList.add("hidden");
+
+  $("examList").scrollIntoView({
+    behavior: "smooth"
+  });
+});
 
 function updateLanguage() {
   $("languageBtn").textContent = tamil ? "English" : "தமிழ்";
