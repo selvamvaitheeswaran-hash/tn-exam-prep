@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b1c">
+  <title>AURA AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #050b1c;
+      color: #e8faff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 18px;
+      background: #07152b;
+      border-bottom: 1px solid #123d60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h2 { margin: 0; color: #45eaff; }
+    #status { color: #4bdf9b; font-size: 11px; }
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 20px;
+    }
+    .core {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 35px auto 20px;
+      border: 3px solid #24dfff;
+      box-shadow: 0 0 30px #00bfff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+    .core span {
+      font-size: 48px;
+      color: #52f5ff;
+    }
+    @keyframes pulse {
+      50% { box-shadow: 0 0 55px #00bfff; }
+    }
+    .center { text-align: center; }
+    .message {
+      background: #0c203a;
+      border: 1px solid #17466b;
+      padding: 14px;
+      border-radius: 15px;
+      margin: 12px 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .user { border-color: #147b9d; }
+    .suggestions button, .actions button {
+      background: #102c49;
+      color: #54eaff;
+      border: 1px solid #17618a;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    .suggestions button { width: 100%; text-align: left; }
+    .input-area {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      background: #102039;
+      color: white;
+      border: 1px solid #17618a;
+      padding: 14px;
+      border-radius: 15px;
+    }
+    button { font-size: 14px; }
+    .input-area button {
+      background: #087da5;
+      color: white;
+      border: 0;
+      padding: 12px;
+      border-radius: 12px;
+    }
+    footer {
+      text-align: center;
+      color: #66869d;
+      padding: 20px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h2>✦ AURA AI</h2>
+    <div id="status">● STANDBY</div>
+  </div>
+  <button onclick="setLanguage()">EN / தமிழ்</button>
+</header>
+
+<main>
+  <div class="center">
+    <div class="core" onclick="startVoice()">
+      <span>✦</span>
+    </div>
+    <h2 id="greeting">At your service, Sir.</h2>
+    <p>A bilingual AI companion</p>
+  </div>
+
+  <div id="chat">
+    <div class="message">
+      Vanakkam! I am AURA. How can I help you today?
+    </div>
+  </div>
+
+  <div class="suggestions">
+    <button onclick="ask('Tell me about yourself')">
+      Introduce yourself
+    </button>
+    <button onclick="ask('Explain quantum computing simply')">
+      Explain quantum computing
+    </button>
+    <button onclick="ask('Give me three productivity tips')">
+      Productivity tips
+    </button>
+  </div>
+
+  <div class="input-area">
+    <input id="prompt" placeholder="Command AURA, Sir...">
+    <button onclick="startVoice()">🎙</button>
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</main>
+
+<footer>AURA AI • Personal Neural Companion</footer>
+
+<script>
+let tamil = false;
+
+function setLanguage() {
+  tamil = !tamil;
+  document.getElementById("greeting").textContent =
+    tamil ? "வணக்கம் ஐயா!" : "At your service, Sir.";
+}
+
+function addMessage(text, type) {
+  const chat = document.getElementById("chat");
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function ask(text) {
+  document.getElementById("prompt").value = text;
+  sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById("prompt");
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  let answer = "I am AURA. Connect an AI provider in a future setup to enable intelligent replies.";
+
+  if (/hello|hi|vanakkam/i.test(text)) {
+    answer = "Hello Sir! Welcome to AURA AI. How can I assist you?";
+  } else if (/yourself|who are you/i.test(text)) {
+    answer = "I am AURA AI, your bilingual digital companion.";
+  } else if (/time/i.test(text)) {
+    answer = "Your device time is " + new Date().toLocaleTimeString();
+  } else if (/quantum/i.test(text)) {
+    answer = "Quantum computing uses quantum bits to process information in ways that differ from ordinary computers.";
+  } else if (/tamil/i.test(text)) {
+    answer = "வணக்கம் ஐயா! நான் AURA AI. உங்களுக்கு எப்படி உதவலாம்?";
+  }
+
+  setTimeout(() => addMessage(answer, "bot"), 400);
+}
+
+function startVoice() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    alert("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new Speech();
+  recognition.lang = tamil ? "ta-IN" : "en-IN";
+  recognition.onresult = event => {
+    document.getElementById("prompt").value =
+      event.results[0][0].transcript;
+    sendMessage();
+  };
+  recognition.start();
+}
+
+document.getElementById("prompt").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+</body>
+</html>
