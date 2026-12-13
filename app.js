@@ -1,4 +1,4 @@
-
+alert("JavaScript is working!");
 const exams = [
   {
     en: "TNPSC Group 1",
